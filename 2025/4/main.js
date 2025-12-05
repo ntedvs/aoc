@@ -5,29 +5,38 @@ const lines = fs
   .split("\n")
   .map((l) => l.split(""))
 let total = 0
+let last = ""
 
-for (let i = 0; i < lines.length; i++) {
-  for (let j = 0; j < lines[i].length; j++) {
-    if (lines[i][j] !== "@") continue
+// while (lines.flatMap().join() !== last) {
+while (lines.flat().join() !== last) {
+  last = lines.flat().join()
 
-    let near = 0
+  for (let i = 0; i < lines.length; i++) {
+    for (let j = 0; j < lines[i].length; j++) {
+      if (lines[i][j] !== "@") continue
 
-    if (lines[i - 1]) {
-      if (lines[i - 1][j - 1] === "@") near++
-      if (lines[i - 1][j] === "@") near++
-      if (lines[i - 1][j + 1] === "@") near++
+      let near = 0
+
+      if (lines[i - 1]) {
+        if (lines[i - 1][j - 1] === "@") near++
+        if (lines[i - 1][j] === "@") near++
+        if (lines[i - 1][j + 1] === "@") near++
+      }
+
+      if (lines[i][j - 1] === "@") near++
+      if (lines[i][j + 1] === "@") near++
+
+      if (lines[i + 1]) {
+        if (lines[i + 1][j - 1] === "@") near++
+        if (lines[i + 1][j] === "@") near++
+        if (lines[i + 1][j + 1] === "@") near++
+      }
+
+      if (near <= 3) {
+        lines[i][j] = "."
+        total++
+      }
     }
-
-    if (lines[i][j - 1] === "@") near++
-    if (lines[i][j + 1] === "@") near++
-
-    if (lines[i + 1]) {
-      if (lines[i + 1][j - 1] === "@") near++
-      if (lines[i + 1][j] === "@") near++
-      if (lines[i + 1][j + 1] === "@") near++
-    }
-
-    if (near <= 3) total++
   }
 }
 
