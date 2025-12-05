@@ -1,30 +1,24 @@
 import fs from "fs"
 
-const lines = fs.readFileSync("input.txt", "utf-8").split("\n")
+const lines = fs.readFileSync("input.txt", "utf8").split("\n")
+const amount = 12
 let total = 0
 
 for (const line of lines) {
-  const charges = line.split("")
+  const b = []
+  const split = line.split("")
 
-  let one = charges[0]
-  let two = charges[1]
+  for (let i = 0; i < amount; i++) {
+    b[i] = { index: i, value: split[i] }
+  }
+  console.log(b)
 
-  for (const charge of charges.slice(2)) {
-    let base = parseInt(one + two)
-    let left = parseInt(one + charge)
-    let right = parseInt(two + charge)
-
-    if (right > base) {
-      one = two
-      two = charge
-    }
-
-    if (left > base) {
-      two = charge
-    }
+  for (const charge of split.slice(amount)) {
+    // for
+    console.log(charge)
   }
 
-  total += parseInt(one + two)
+  console.log(line)
 }
 
 console.log(total)
